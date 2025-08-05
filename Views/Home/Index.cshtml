@@ -1,0 +1,82 @@
+﻿@model NetCoreAI.Project19_CreateStory.Models.StoryInputModel 
+
+@{
+    ViewData["Title"] = "Hikaye Oluşturucu";
+}
+
+<div class="text-center">
+    <h1 class="display-4 mb-4">Hayal Gücünüzü Konuşturun!</h1>
+    <p class="lead mb-5">Kendi benzersiz hikayenizi yaratın.</p>
+</div>
+
+<div class="container">
+    <form asp-action="GenerateStory" method="post">
+        <div class="mb-4">
+            <label asp-for="Genre" class="form-label fs-5">Hikaye Türünü Seçin:</label>
+            <select asp-for="Genre" class="form-select form-select-lg">
+                <option value="">-- Seçiniz --</option>
+                <option value="Macera">Macera</option>
+                <option value="Korku">Korku</option>
+                <option value="Bilim Kurgu">Bilim Kurgu</option>
+                <option value="Fantastik">Fantastik</option>
+                <option value="Komedi">Komedi</option>
+                <option value="Gizem">Gizem</option>
+                <option value="Romantik">Romantik</option>
+            </select>
+            <span asp-validation-for="Genre" class="text-danger mt-1 d-block"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Character" class="form-label fs-5">Ana Karakteriniz Kim:</label>
+            <input asp-for="Character" class="form-control form-control-lg" placeholder="Örn: Güçlü bir büyücü, kurnaz bir hırsız, yalnız bir astronot..." />
+            <span asp-validation-for="Character" class="text-danger mt-1 d-block"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Setting" class="form-label fs-5">Hikaye Nerede Geçiyor:</label>
+            <input asp-for="Setting" class="form-control form-control-lg" placeholder="Örn: Terk edilmiş bir uzay istasyonu, sihirli bir orman, 1920'lerin New York'u..." />
+            <span asp-validation-for="Setting" class="text-danger mt-1 d-block"></span>
+        </div>
+
+        <div class="mb-5">
+            <label asp-for="Length" class="form-label fs-5">Hikayenin Uzunluğu:</label>
+            <select asp-for="Length" class="form-select form-select-lg">
+                <option value="">-- Seçiniz --</option>
+                <option value="kısa">Kısa (birkaç paragraf)</option>
+                <option value="orta">Orta (bir sayfa kadar)</option>
+                <option value="uzun">Uzun (daha detaylı)</option>
+            </select>
+            <span asp-validation-for="Length" class="text-danger mt-1 d-block"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100 py-3">
+            <i class="bi bi-magic me-2"></i> Hikayeyi Oluştur!
+        </button>
+    </form>
+
+    @if (!string.IsNullOrEmpty(ViewBag.GeneratedStory))
+    {
+        <hr class="my-5" />
+        <div class="card story-card mt-4">
+            <div class="card-header bg-dark-subtle border-bottom-0">
+                <h5 class="card-title mb-0 text-white-50">AI Tarafından Oluşturulan Hikaye</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text story-content" style="white-space: pre-wrap;">@ViewBag.GeneratedStory</p>
+            </div>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+    {
+        <div class="alert alert-danger mt-5 text-center" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> <strong>Hata Oluştu:</strong> @ViewBag.ErrorMessage
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
